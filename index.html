@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shafty's Hospital &amp; Commercial Fire Sprinkler Wiki</title>
+  <meta name="description" content="Engineered, field-tested Hospital &amp; Commercial Fire Sprinkler Wiki — NFPA 13/14/20/25/72/99/101, ICRA/ILSM, Hydraulics, Field Craft, ITM, and NICET Study Hub." />
+  <style>
+    :root {
+      --bg-base: #0b111a;
+      --bg-surface: #111927;
+      --bg-elevated: #172234;
+      --bg-hover: #1e2c42;
+      --border: #26354d;
+      --border-strong: #374c6d;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --fire-red: #d93829;
+      --fire-red-soft: rgba(217, 56, 41, 0.16);
+      --hospital-blue: #2563eb;
+      --hospital-blue-soft: rgba(37, 99, 235, 0.16);
+      --hazard-amber: #d97706;
+      --hazard-amber-soft: rgba(217, 119, 6, 0.16);
+      --safe-green: #16a34a;
+      --safe-green-soft: rgba(22, 163, 74, 0.16);
+      --violet: #7c3aed;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: radial-gradient(circle at 12% 0%, rgba(217, 56, 41, 0.11), transparent 38%),
+                  radial-gradient(circle at 88% 8%, rgba(37, 99, 235, 0.11), transparent 40%),
+                  var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a {
+      color: #60a5fa;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 17, 26, 0.88);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.8rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--text-primary);
+      letter-spacing: 0.01em;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--fire-red), #991b1b);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #fff;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.4rem 0.7rem;
+      border-radius: var(--radius-sm);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 3rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(155deg, rgba(23, 34, 52, 0.94), rgba(17, 25, 39, 0.96));
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--fire-red);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #fca5a5;
+      background: var(--fire-red-soft);
+      border: 1px solid rgba(217, 56, 41, 0.4);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.65rem, 3.2vw, 2.5rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero p.lead {
+      color: var(--text-secondary);
+      max-width: 78ch;
+      font-size: 1.02rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.8rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .stat-pill {
+      background: rgba(11, 17, 26, 0.65);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 0.95rem;
+    }
+
+    .stat-pill .num {
+      font-family: var(--font-mono);
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .stat-pill .label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Callouts */
+    .callout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      border: 1px solid var(--border);
+      border-left-width: 4px;
+      background: var(--bg-surface);
+    }
+
+    .callout-code {
+      border-left-color: var(--fire-red);
+      background: linear-gradient(90deg, rgba(217, 56, 41, 0.1), var(--bg-surface) 45%);
+    }
+
+    .callout-icra {
+      border-left-color: var(--hospital-blue);
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.1), var(--bg-surface) 45%);
+    }
+
+    .callout-title {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .callout-code .callout-title { color: #fca5a5; }
+    .callout-icra .callout-title { color: #93c5fd; }
+
+    .callout p, .callout ol {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .callout ol {
+      padding-left: 1.2rem;
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    /* Section Header */
+    section {
+      margin-bottom: 2.5rem;
+      scroll-margin-top: 72px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      border-bottom: 2px solid rgba(217, 56, 41, 0.35);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .section-head h2 {
+      font-size: 1.35rem;
+      letter-spacing: -0.01em;
+    }
+
+    .section-head .meta {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Architecture Flow Diagram */
+    .flow-diagram {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      overflow-x: auto;
+    }
+
+    .flow-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 820px;
+    }
+
+    .flow-node {
+      flex: 1;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 0.8rem;
+      text-align: center;
+    }
+
+    .flow-node.red { border-top: 3px solid var(--fire-red); }
+    .flow-node.blue { border-top: 3px solid var(--hospital-blue); }
+    .flow-node.amber { border-top: 3px solid var(--hazard-amber); }
+    .flow-node.green { border-top: 3px solid var(--safe-green); }
+
+    .flow-node strong {
+      display: block;
+      font-size: 0.86rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .flow-node span {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .flow-arrow {
+      font-family: var(--font-mono);
+      color: var(--fire-red);
+      font-weight: 800;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .flow-branches {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+      margin-top: 0.9rem;
+      min-width: 820px;
+    }
+
+    /* Filter Bar & Vault Directory */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .search-input {
+      flex: 1 1 260px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      border-radius: var(--radius-md);
+      padding: 0.62rem 0.9rem;
+      font-size: 0.94rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--hospital-blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22);
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .chip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .chip.active {
+      background: var(--fire-red);
+      border-color: var(--fire-red);
+      color: #fff;
+    }
+
+    .domain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 1rem;
+    }
+
+    .domain-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .domain-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .domain-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .domain-tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: 5px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+    }
+
+    .domain-card h3 {
+      font-size: 1.05rem;
+    }
+
+    .domain-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .note-list {
+      list-style: none;
+      display: grid;
+      gap: 0.32rem;
+      margin-top: 0.25rem;
+    }
+
+    .note-list li a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.36rem 0.55rem;
+      border-radius: var(--radius-sm);
+      background: rgba(11, 17, 26, 0.45);
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      transition: all 0.12s ease;
+    }
+
+    .note-list li a:hover {
+      background: var(--bg-elevated);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .note-list li a span.ext {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 2rem;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+    }
+
+    /* Calculators */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1rem;
+    }
+
+    .calc-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+    }
+
+    .calc-card h3 {
+      font-size: 1.06rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .calc-formula {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: #fca5a5;
+      margin-bottom: 1rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.7rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .field label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .field input, .field select {
+      background: var(--bg-base);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+    }
+
+    .calc-result {
+      margin-top: 0.9rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .calc-result .big {
+      font-family: var(--font-mono);
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .calc-result .sub {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .status-ok { color: #4ade80; font-weight: 700; }
+    .status-warn { color: #fbbf24; font-weight: 700; }
+
+    /* Tabs */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+
+    .tab-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background: var(--hospital-blue);
+      border-color: var(--hospital-blue);
+      color: #fff;
+    }
+
+    .tab-panel {
+      display: none;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.2rem;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th {
+      background: var(--fire-red-soft);
+      border-bottom: 2px solid var(--fire-red);
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    td {
+      border-bottom: 1px solid var(--border);
+      padding: 0.62rem 0.75rem;
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .bulb-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.16rem 0.5rem;
+      border-radius: 999px;
+      background: var(--bg-base);
+      border: 1px solid var(--border-strong);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    /* Checklist */
+    .checklist {
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"] {
+      margin-top: 0.22rem;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--safe-green);
+      cursor: pointer;
+    }
+
+    .check-item.done {
+      border-color: rgba(22, 163, 74, 0.55);
+      background: rgba(22, 163, 74, 0.1);
+    }
+
+    .check-item.done .check-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* NICET Grid */
+    .nicet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+
+    .nicet-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+
+    .nicet-box h4 {
+      margin-bottom: 0.5rem;
+      color: #93c5fd;
+    }
+
+    .nicet-box ul {
+      padding-left: 1.15rem;
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: rgba(11, 17, 26, 0.9);
+      padding: 1.75rem 1.25rem 2.25rem;
+      margin-top: 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .disclaimer {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+    }
+
+    .dedication {
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding-top: 0.4rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 1.35rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-badge">NFPA</span>
+        <span>Shafty's Fire Sprinkler Wiki</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#architecture">System Map</a>
+        <a href="#vault">Vault Directory</a>
+        <a href="#calculators">Hydraulics Lab</a>
+        <a href="#references">Rapid Reference</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-eyebrow">Commercial &amp; Healthcare Fire Protection Portal</div>
+      <h1>Shafty's Hospital &amp; Commercial Fire Sprinkler Wiki</h1>
+      <p class="lead">
+        An engineered, field-tested Obsidian knowledge base and interactive web companion covering
+        <strong>NFPA 13, 14, 20, 25, 72, 99, 101</strong>, CMS &amp; Joint Commission compliance,
+        hospital clinical zones, hydraulic design, field installation, commissioning, ITM, and NICET preparation.
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <div class="num">9</div>
+          <div class="label">Vault Domains</div>
+        </div>
+        <div class="stat-pill">
+          <div class="num" id="stat-note-count">55</div>
+          <div class="label">Engineered Notes</div>
+        </div>
+        <div class="stat-pill">
+          <div class="num">NFPA 13–101</div>
+          <div class="label">Core Standards</div>
+        </div>
+        <div class="stat-pill">
+          <div class="num">TJC / CMS</div>
+          <div class="label">Hospital Ready</div>
+        </div>
+      </div>
+
+      <div class="callout-grid" style="margin-bottom: 0;">
+        <div class="callout callout-code">
+          <div class="callout-title">Defend-in-Place Mission (NFPA 101 Ch. 18 / 19)</div>
+          <p>
+            Unlike standard commercial occupancies where occupants evacuate on alarm, acute-care hospitals
+            rely on <strong>Defend-in-Place</strong> life safety. Automatic fire sprinklers, smoke barriers,
+            and strict impairment controls are primary life-support systems for patients who cannot self-evacuate.
+          </p>
+        </div>
+        <div class="callout callout-icra">
+          <div class="callout-title">Before Touching a Hospital Ceiling Tile</div>
+          <ol>
+            <li>Verify <strong>ICRA 2.0</strong> permit class (Class I–V) &amp; HEPA containment.</li>
+            <li>Pull an <strong>Above-Ceiling Work Permit</strong> from Hospital Engineering.</li>
+            <li>Activate <strong>ILSM &amp; Red Tag</strong> if impaired &gt; 4 hrs (TJC) / 10 hrs (NFPA 25).</li>
+            <li>Log every barrier penetration per UL <strong>F / T / L / W</strong> firestop specs.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- System Architecture Map -->
+    <section id="architecture">
+      <div class="section-head">
+        <h2>Hospital Fire Protection Architecture</h2>
+        <span class="meta">Water Supply → Riser Manifold → Clinical Zones → NFPA 72 FACP</span>
+      </div>
+      <div class="flow-diagram">
+        <div class="flow-row">
+          <div class="flow-node blue">
+            <strong>City Main / Fire Tank</strong>
+            <span>Dual Reliable Supply</span>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node amber">
+            <strong>Backflow Preventer</strong>
+            <span>DCDA / RPZ Assembly</span>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node red">
+            <strong>Fire Pump &amp; Jockey</strong>
+            <span>NFPA 20 + Emergency Gen</span>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node red">
+            <strong>Main Riser &amp; Standpipe</strong>
+            <span>NFPA 14 Combined Manifold</span>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node green">
+            <strong>FACP Monitoring</strong>
+            <span>NFPA 72 Flow &amp; Tamper</span>
+          </div>
+        </div>
+        <div class="flow-branches">
+          <div class="flow-node blue">
+            <strong>Wet Pipe Floor Control (QR)</strong>
+            <span>Patient Rooms, Corridors, ORs, Offices</span>
+          </div>
+          <div class="flow-node amber">
+            <strong>Double-Interlock Preaction</strong>
+            <span>MRI Suites, Server / IT Rooms, USP Pharmacy</span>
+          </div>
+          <div class="flow-node red">
+            <strong>Dry Pipe / Deluge Zones</strong>
+            <span>Loading Docks, Parking, Helipad &amp; CUP</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vault Directory -->
+    <section id="vault">
+      <div class="section-head">
+        <h2>Obsidian Vault Directory</h2>
+        <span class="meta" id="vault-match-meta">Showing all domains</span>
+      </div>
+
+      <div class="toolbar">
+        <input
+          id="vault-search"
+          class="search-input"
+          type="search"
+          placeholder="Search notes, NFPA codes, ICRA, K-factor, preaction, NICET..."
+          aria-label="Search vault notes"
+        />
+        <div class="chip-group" id="domain-chips" role="group" aria-label="Filter by domain">
+          <button class="chip active" data-domain="all">All</button>
+          <button class="chip" data-domain="hub">Hubs</button>
+          <button class="chip" data-domain="codes">10 Codes</button>
+          <button class="chip" data-domain="hospital">20 Hospital</button>
+          <button class="chip" data-domain="systems">30 Systems</button>
+          <button class="chip" data-domain="hydraulics">40 Hydraulics</button>
+          <button class="chip" data-domain="field">50 Field</button>
+          <button class="chip" data-domain="itm">60 ITM</button>
+          <button class="chip" data-domain="study">70 Study</button>
+          <button class="chip" data-domain="templates">80–90 Canvas &amp; Templates</button>
+        </div>
+      </div>
+
+      <div class="domain-grid" id="vault-grid"></div>
+    </section>
+
+    <!-- Interactive Hydraulics Lab -->
+    <section id="calculators">
+      <div class="section-head">
+        <h2>Interactive Hydraulics &amp; Field Math Lab</h2>
+        <span class="meta">NFPA 13 Ch. 28 Quick Calculators</span>
+      </div>
+
+      <div class="calc-grid">
+        <!-- K-Factor Calculator -->
+        <div class="calc-card">
+          <h3>Sprinkler Discharge (K-Factor)</h3>
+          <div class="calc-formula">Q = K · √P &nbsp;|&nbsp; P = (Q / K)²</div>
+          <div class="form-row">
+            <div class="field">
+              <label for="k-mode">Solve For</label>
+              <select id="k-mode">
+                <option value="q">Flow Q (gpm)</option>
+                <option value="p">Pressure P (psi)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="k-factor">Nominal K-Factor</label>
+              <select id="k-factor">
+                <option value="5.6">K-5.6 (½" Standard)</option>
+                <option value="8.0">K-8.0 (17/32" OH2 / EC)</option>
+                <option value="11.2">K-11.2 (5/8" EH / ELO)</option>
+                <option value="14.0">K-14.0 (ESFR / CMSA)</option>
+                <option value="16.8">K-16.8 (ESFR)</option>
+                <option value="25.2">K-25.2 (ESFR)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="k-input" id="k-input-label">Residual Pressure P (psi)</label>
+              <input id="k-input" type="number" step="0.1" min="0" value="15" />
+            </div>
+            <div class="field">
+              <label for="k-area">Coverage Area Aₛ (ft²)</label>
+              <input id="k-area" type="number" step="1" min="1" value="150" />
+            </div>
+          </div>
+          <div class="calc-result" id="k-result"></div>
+        </div>
+
+        <!-- Hazen-Williams & Elevation Calculator -->
+        <div class="calc-card">
+          <h3>Hazen-Williams Friction &amp; Elevation</h3>
+          <div class="calc-formula">p = 4.52·Q¹·⁸⁵ / (C¹·⁸⁵·d⁴·⁸⁷) &nbsp;|&nbsp; Pₑ = 0.433·H</div>
+          <div class="form-row">
+            <div class="field">
+              <label for="hw-flow">Flow Rate Q (gpm)</label>
+              <input id="hw-flow" type="number" step="1" min="0" value="120" />
+            </div>
+            <div class="field">
+              <label for="hw-len">Equivalent Length L (ft)</label>
+              <input id="hw-len" type="number" step="1" min="0" value="100" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="hw-id">Pipe Size (Actual ID)</label>
+              <select id="hw-id">
+                <option value="1.049">1" Sch 40 (1.049" ID)</option>
+                <option value="1.380">1¼" Sch 40 (1.380" ID)</option>
+                <option value="1.610">1½" Sch 40 (1.610" ID)</option>
+                <option value="2.067" selected>2" Sch 40 (2.067" ID)</option>
+                <option value="2.157">2" Sch 10 (2.157" ID)</option>
+                <option value="2.469">2½" Sch 40 (2.469" ID)</option>
+                <option value="2.635">2½" Sch 10 (2.635" ID)</option>
+                <option value="3.068">3" Sch 40 (3.068" ID)</option>
+                <option value="3.260">3" Sch 10 (3.260" ID)</option>
+                <option value="4.026">4" Sch 40 (4.026" ID)</option>
+                <option value="4.260">4" Sch 10 (4.260" ID)</option>
+                <option value="6.065">6" Sch 40 (6.065" ID)</option>
+                <option value="6.357">6" Sch 10 (6.357" ID)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="hw-c">C-Factor (Pipe / System)</label>
+              <select id="hw-c">
+                <option value="120" selected>120 — Black/Galv Steel (Wet)</option>
+                <option value="100">100 — Black/Galv Steel (Dry/Preaction)</option>
+                <option value="150">150 — Copper / SS / CPVC</option>
+                <option value="140">140 — Cement-Lined Ductile Iron</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field" style="grid-column: 1 / -1;">
+              <label for="hw-elev">Elevation Rise H (ft — positive = going UP)</label>
+              <input id="hw-elev" type="number" step="1" value="40" />
+            </div>
+          </div>
+          <div class="calc-result" id="hw-result"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rapid Reference Cards -->
+    <section id="references">
+      <div class="section-head">
+        <h2>Rapid Field &amp; Exam Reference Cards</h2>
+        <span class="meta">High-Frequency Tables &amp; Checklists</span>
+      </div>
+
+      <div class="tab-bar" role="tablist">
+        <button class="tab-btn active" data-tab="heads" role="tab">Head Temp &amp; Color Codes</button>
+        <button class="tab-btn" data-tab="itm" role="tab">NFPA 25 ITM Schedule</button>
+        <button class="tab-btn" data-tab="icra" role="tab">Hospital Pre-Work Checklist</button>
+        <button class="tab-btn" data-tab="nicet" role="tab">NICET Study Tracks</button>
+      </div>
+
+      <!-- Tab 1: Head Matrix -->
+      <div class="tab-panel active" id="tab-heads">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Max Ceiling Temp</th>
+                <th>Temp Rating</th>
+                <th>Class</th>
+                <th>Glass Bulb Color</th>
+                <th>Frame Color</th>
+                <th>Typical Hospital Zone</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>100°F (38°C)</td>
+                <td><strong>135°F – 170°F</strong> (155°/165°)</td>
+                <td>Ordinary</td>
+                <td><span class="bulb-pill"><span class="dot" style="background:#f97316"></span>Orange / <span class="dot" style="background:#ef4444"></span>Red</span></td>
+                <td>Uncolored / Black</td>
+                <td>Patient rooms, corridors, ORs, lobbies, offices</td>
+              </tr>
+              <tr>
+                <td>150°F (66°C)</td>
+                <td><strong>175°F – 225°F</strong> (200°)</td>
+                <td>Intermediate</td>
+                <td><span class="bulb-pill"><span class="dot" style="background:#eab308"></span>Yellow / <span class="dot" style="background:#22c55e"></span>Green</span></td>
+                <td>White</td>
+                <td>Kitchens, dishwashers, SPD sterilization, mechanical rooms</td>
+              </tr>
+              <tr>
+                <td>225°F (107°C)</td>
+                <td><strong>250°F – 300°F</strong> (286°)</td>
+                <td>High</td>
+                <td><span class="bulb-pill"><span class="dot" style="background:#3b82f6"></span>Blue (286°)</span></td>
+                <td>Blue</td>
+                <td>Boiler rooms, steam pipes, generator rooms, dryers</td>
+              </tr>
+              <tr>
+                <td>300°F (149°C)</td>
+                <td><strong>325°F – 375°F</strong> (360°)</td>
+                <td>Extra High</td>
+                <td><span class="bulb-pill"><span class="dot" style="background:#a855f7"></span>Purple (360°)</span></td>
+                <td>Red</td>
+                <td>Above generator exhaust manifolds, incinerators</td>
+              </tr>
+              <tr>
+                <td>375°F – 475°F+</td>
+                <td><strong>400°F – 575°F</strong></td>
+                <td>Very / Ultra High</td>
+                <td><span class="bulb-pill"><span class="dot" style="background:#111827"></span>Black</span></td>
+                <td>Green / Orange</td>
+                <td>Specialized industrial furnaces &amp; extreme exhaust</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:0.85rem;font-size:0.86rem;color:var(--text-muted);">
+          <strong>Hospital Specialty Notes:</strong> Quick-Response (RTI ≤ 50) mandatory in patient smoke compartments (NFPA 101); MRI suites require non-ferrous listed heads; Behavioral Health requires ligature-resistant institutional heads; ORs &amp; USP 797/800 cleanrooms require gasketed concealed pendents.
+        </p>
+      </div>
+
+      <!-- Tab 2: NFPA 25 Schedule -->
+      <div class="tab-panel" id="tab-itm">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Frequency</th>
+                <th>Component / System</th>
+                <th>Action</th>
+                <th>Pass Criteria &amp; Hospital Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Weekly</strong></td>
+                <td>Diesel Fire Pump (No-Flow Churn)</td>
+                <td>Test</td>
+                <td>Run ≥ 30 min; verify auto-start, oil pressure, coolant, batteries, fuel ≥ 75%</td>
+              </tr>
+              <tr>
+                <td><strong>Weekly / Monthly</strong></td>
+                <td>Electric Fire Pump (No-Flow Churn)</td>
+                <td>Test</td>
+                <td>Run ≥ 10 min; verify pressure drop start &amp; packing drip (verify TJC edition!)</td>
+              </tr>
+              <tr>
+                <td><strong>Monthly</strong></td>
+                <td>Supervised Valves, Gauges &amp; Drum Drips</td>
+                <td>Inspect / Maintain</td>
+                <td>Verify open, tamper intact, normal pressure, drain dry/preaction condensate</td>
+              </tr>
+              <tr>
+                <td><strong>Quarterly</strong></td>
+                <td>Waterflow Switches, FDCs &amp; Backflow Main Drain</td>
+                <td>Test / Inspect</td>
+                <td>FACP alarm ≤ 90 sec via ITC; quarterly main drain if supplied via BFP/PRV</td>
+              </tr>
+              <tr>
+                <td><strong>Annually</strong></td>
+                <td>Heads, Piping, Fire Pump Flow, Main Drain, BFP, Partial Trip</td>
+                <td>I / T / M</td>
+                <td>Pump curve 0/100/150% (≥ 95%); Main drain ≤ 10% drop; zero paint/loading/&lt;18" storage</td>
+              </tr>
+              <tr>
+                <td><strong>3 Years</strong></td>
+                <td>Dry Pipe &amp; Preaction Full-Flow Trip</td>
+                <td>Test</td>
+                <td>Control valve 100% OPEN; verify water delivery ≤ 60 sec to remote ITC</td>
+              </tr>
+              <tr>
+                <td><strong>5 Years</strong></td>
+                <td>Internal Obstruction, Gauges, Check Valves, Standpipe/PRV</td>
+                <td>I / T / M</td>
+                <td>Flush/borescope for MIC; replace gauges; 100 psi remote standpipe flow test</td>
+              </tr>
+              <tr>
+                <td><strong>20 Years</strong></td>
+                <td>Quick-Response (QR) Sprinklers (then q10 yr)</td>
+                <td>Test / Replace</td>
+                <td><strong>Major Hospital Milestone:</strong> Lab sample test (1% / min 4) or mass-replace</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 3: Hospital Pre-Work Checklist -->
+      <div class="tab-panel" id="tab-icra">
+        <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:0.8rem;">
+          Interactive field gate-check before opening a ceiling, cutting into a riser, or isolating a clinical zone:
+        </p>
+        <div class="checklist" id="prework-checklist">
+          <label class="check-item">
+            <input type="checkbox" />
+            <span class="check-text"><strong>1. ICRA 2.0 Permit Posted:</strong> Class I–V containment verified, negative-air HEPA cart or cube inspected, sticky mats placed.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" />
+            <span class="check-text"><strong>2. Above-Ceiling Work Permit Signed:</strong> Hospital Engineering authorization active; smoke/fire barrier locations mapped.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" />
+            <span class="check-text"><strong>3. Impairment / Red Tag &amp; ILSM:</strong> FACP placed on test, Red Tag hung on closed control valve, fire watch / ILSM triggered if &gt; 4 hrs (TJC) / 10 hrs (NFPA 25).</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" />
+            <span class="check-text"><strong>4. Specialty Clinical Zone Verification:</strong> Confirmed non-ferrous tooling/parts for MRI, ligature-resistant heads for Behavioral Health, gasketed concealed heads for OR / USP 797/800.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" />
+            <span class="check-text"><strong>5. UL Firestopping &amp; Restoral:</strong> Every new/disturbed wall or floor penetration sealed with listed UL F/T/L/W system, valves restored &amp; tamper verified, FACP back to normal.</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Tab 4: NICET Tracks -->
+      <div class="tab-panel" id="tab-nicet">
+        <div class="nicet-grid">
+          <div class="nicet-box">
+            <h4>Track A: NICET Water-Based Systems Layout (WBSL)</h4>
+            <ul>
+              <li><strong>Level I:</strong> NFPA 13 basics, head matrix, pipe joining, seismic hangers, field math &amp; offsets.</li>
+              <li><strong>Level II:</strong> Hazard classifications, hand hydraulics (K-factor, Hazen-Williams), flow tests, wet/dry spacing &amp; obstructions.</li>
+              <li><strong>Level III:</strong> NFPA 14 standpipes &amp; PRVs, NFPA 20 fire pumps, double-interlock preaction, BIM/MEP, hospital compartmentation.</li>
+              <li><strong>Level IV:</strong> Deluge &amp; special hazards, CUP/helipads, CMS/TJC &amp; multi-standard integration (NFPA 99/101).</li>
+            </ul>
+          </div>
+          <div class="nicet-box">
+            <h4>Track B: NICET Inspection &amp; Testing (ITWBS)</h4>
+            <ul>
+              <li><strong>Level I &amp; II:</strong> NFPA 25 frequencies, main drain baseline evaluation, dry/preaction trip tests, valve &amp; flow switch testing, Red Tag impairments.</li>
+              <li><strong>Level III (Hospital Specialist):</strong> Annual fire pump performance curves, standpipe/PRV full-flow tests, TJC EC.02.03.05 compliance, ILSM, and MIC/corrosion control.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="disclaimer">
+        <strong>Engineering &amp; Code Disclaimer:</strong> This wiki and companion portal are technical training,
+        engineering reference, and field-operations study resources. Always verify project-specific contract
+        documents, locally adopted code editions (AHJ / State Fire Marshal / CMS / Joint Commission), and UL/FM
+        manufacturer data sheets before installation, impairment, or commissioning.
+      </div>
+      <div class="dedication">
+        Thank God, Gemini, my two turtles Turbo and Sneaky, and their mom Precious!
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const VAULT_DOMAINS = [
+      {
+        id: "hub",
+        code: "00",
+        title: "Navigation Hubs & MOCs",
+        desc: "Master wiki dashboard and six domain Maps of Content.",
+        notes: [
+          { title: "00_HOME — Master Dashboard", path: "00_HOME.md" },
+          { title: "MOC: Codes & Standards", path: "00_MOCs/MOC_Codes_and_Standards.md" },
+          { title: "MOC: Hospital Operations", path: "00_MOCs/MOC_Hospital_Operations.md" },
+          { title: "MOC: System Types & Hardware", path: "00_MOCs/MOC_System_Types.md" },
+          { title: "MOC: Hydraulics & Design", path: "00_MOCs/MOC_Hydraulics_and_Design.md" },
+          { title: "MOC: Field Installation", path: "00_MOCs/MOC_Field_Installation.md" },
+          { title: "MOC: ITM & Commissioning", path: "00_MOCs/MOC_ITM_and_Commissioning.md" }
+        ]
+      },
+      {
+        id: "codes",
+        code: "10",
+        title: "Codes, Standards & AHJs",
+        desc: "NFPA 13, 14, 20, 25, 72, 99, 101 plus CMS & Joint Commission.",
+        notes: [
+          { title: "NFPA 13 — Sprinkler Systems", path: "10_Codes_and_Standards/NFPA_13_Sprinkler_Systems.md" },
+          { title: "NFPA 14 — Standpipe Systems", path: "10_Codes_and_Standards/NFPA_14_Standpipe_Systems.md" },
+          { title: "NFPA 20 — Fire Pumps", path: "10_Codes_and_Standards/NFPA_20_Fire_Pumps.md" },
+          { title: "NFPA 25 — ITM Standard", path: "10_Codes_and_Standards/NFPA_25_ITM_Inspection_Testing_Maintenance.md" },
+          { title: "NFPA 72 — Fire Alarm Interfaces", path: "10_Codes_and_Standards/NFPA_72_Fire_Alarm_Interfaces.md" },
+          { title: "NFPA 99 — Health Care Facilities", path: "10_Codes_and_Standards/NFPA_99_Health_Care_Facilities.md" },
+          { title: "NFPA 101 — Life Safety Code", path: "10_Codes_and_Standards/NFPA_101_Life_Safety_Code.md" },
+          { title: "Joint Commission & CMS Compliance", path: "10_Codes_and_Standards/Joint_Commission_and_CMS_Compliance.md" }
+        ]
+      },
+      {
+        id: "hospital",
+        code: "20",
+        title: "Hospital-Specific Systems",
+        desc: "ICRA 2.0, ILSM, ORs, MRI, Behavioral Health, Pharmacy, Patient Rooms, CUP.",
+        notes: [
+          { title: "ICRA 2.0 Infection Control Risk Assessment", path: "20_Hospital_Specific_Systems/ICRA_Infection_Control_Risk_Assessment.md" },
+          { title: "ILSM Interim Life Safety Measures", path: "20_Hospital_Specific_Systems/ILSM_Interim_Life_Safety_Measures.md" },
+          { title: "Patient Rooms & Corridors", path: "20_Hospital_Specific_Systems/Patient_Rooms_and_Corridors.md" },
+          { title: "Operating Rooms & Surgical Suites", path: "20_Hospital_Specific_Systems/Operating_Rooms_and_Surgical_Suites.md" },
+          { title: "MRI & Imaging Suites", path: "20_Hospital_Specific_Systems/MRI_and_Imaging_Suites.md" },
+          { title: "Behavioral Health & Ligature-Resistant", path: "20_Hospital_Specific_Systems/Behavioral_Health_and_Ligature_Resistant.md" },
+          { title: "Pharmacy Cleanrooms (USP 797/800) & Labs", path: "20_Hospital_Specific_Systems/Pharmacy_Cleanrooms_and_Labs.md" },
+          { title: "Smoke & Fire Compartmentation", path: "20_Hospital_Specific_Systems/Smoke_and_Fire_Compartmentation.md" },
+          { title: "Central Utility Plant & Helipads", path: "20_Hospital_Specific_Systems/Central_Utility_Plant_and_Helipads.md" }
+        ]
+      },
+      {
+        id: "systems",
+        code: "30",
+        title: "System Types & Components",
+        desc: "Wet, Dry, Preaction, Deluge, Standpipes/PRVs, Pumps, Heads, Valves, Seismic.",
+        notes: [
+          { title: "Wet Pipe Systems", path: "30_System_Types_and_Components/Wet_Pipe_Systems.md" },
+          { title: "Dry Pipe Systems", path: "30_System_Types_and_Components/Dry_Pipe_Systems.md" },
+          { title: "Preaction (Single & Double Interlock)", path: "30_System_Types_and_Components/Preaction_Systems_Single_and_Double_Interlock.md" },
+          { title: "Deluge & Special Hazard Systems", path: "30_System_Types_and_Components/Deluge_and_Special_Hazard_Systems.md" },
+          { title: "Standpipe Classes & PRVs", path: "30_System_Types_and_Components/Standpipe_Classes_and_PRVs.md" },
+          { title: "Fire Pumps, Controllers & Jockeys", path: "30_System_Types_and_Components/Fire_Pumps_Controllers_and_Jockey_Pumps.md" },
+          { title: "Sprinkler Head Selection Matrix", path: "30_System_Types_and_Components/Sprinkler_Head_Selection_Matrix.md" },
+          { title: "Valves, Risers & Backflow Preventers", path: "30_System_Types_and_Components/Valves_Risers_and_Backflow_Preventers.md" },
+          { title: "Seismic Bracing & Hangers", path: "30_System_Types_and_Components/Seismic_Bracing_and_Hangers.md" }
+        ]
+      },
+      {
+        id: "hydraulics",
+        code: "40",
+        title: "Hydraulics & Design",
+        desc: "Hazard maps, Hazen-Williams math, flow tests, obstructions, BIM coordination.",
+        notes: [
+          { title: "Hazard Classifications — Hospital Map", path: "40_Hydraulics_and_Design/Hazard_Classifications_Hospital_Map.md" },
+          { title: "Hydraulic Calculations & Hazen-Williams", path: "40_Hydraulics_and_Design/Hydraulic_Calculations_Hazen_Williams.md" },
+          { title: "Water Supply & Flow Testing", path: "40_Hydraulics_and_Design/Water_Supply_and_Flow_Testing.md" },
+          { title: "Head Spacing & Obstruction Rules", path: "40_Hydraulics_and_Design/Head_Spacing_and_Obstruction_Rules.md" },
+          { title: "BIM Coordination & Shop Drawings", path: "40_Hydraulics_and_Design/BIM_Coordination_and_Shop_Drawings.md" }
+        ]
+      },
+      {
+        id: "field",
+        code: "50",
+        title: "Field Installation & Craft",
+        desc: "Piping, Above-Ceiling Permits, Red Tag impairments, firestopping, MIC, offsets.",
+        notes: [
+          { title: "Piping Materials & Joining", path: "50_Field_Installation_and_Craft/Piping_Materials_and_Joining.md" },
+          { title: "Above-Ceiling Hospital Work Protocol", path: "50_Field_Installation_and_Craft/Above_Ceiling_Hospital_Work_Protocol.md" },
+          { title: "Shutdowns, Impairments & Red Tag", path: "50_Field_Installation_and_Craft/Shutdowns_Impairments_and_Red_Tag.md" },
+          { title: "Firestopping & Penetrations", path: "50_Field_Installation_and_Craft/Firestopping_and_Penetrations.md" },
+          { title: "Main Drains, Air Vents & MIC", path: "50_Field_Installation_and_Craft/Main_Drains_Air_Vents_and_MIC.md" },
+          { title: "Field Math & Pipe Offsets", path: "50_Field_Installation_and_Craft/Field_Math_and_Offsets.md" }
+        ]
+      },
+      {
+        id: "itm",
+        code: "60",
+        title: "Testing, Commissioning & ITM",
+        desc: "Hydro/air acceptance tests, NFPA 13 certs, NFPA 25 schedule, troubleshooting.",
+        notes: [
+          { title: "Hydrostatic & Air Acceptance Tests", path: "60_Testing_Commissioning_and_ITM/Hydrostatic_and_Air_Acceptance_Tests.md" },
+          { title: "Contractor Material & Test Certificate", path: "60_Testing_Commissioning_and_ITM/Contractor_Material_and_Test_Certificate.md" },
+          { title: "NFPA 25 Hospital ITM Schedule", path: "60_Testing_Commissioning_and_ITM/NFPA_25_Hospital_ITM_Schedule.md" },
+          { title: "Troubleshooting Field Playbook", path: "60_Testing_Commissioning_and_ITM/Troubleshooting_Field_Playbook.md" }
+        ]
+      },
+      {
+        id: "study",
+        code: "70",
+        title: "Class & NICET Study Hub",
+        desc: "Apprenticeship roadmap, active-recall drills, hospital case studies, A–Z glossary.",
+        notes: [
+          { title: "Apprenticeship & NICET Roadmap", path: "70_Class_and_Study_Hub/Apprenticeship_and_NICET_Roadmap.md" },
+          { title: "Flashcards & Code Drills", path: "70_Class_and_Study_Hub/Flashcards_and_Code_Drills.md" },
+          { title: "Hospital Case Studies & Scenarios", path: "70_Class_and_Study_Hub/Case_Studies_Hospital_Scenarios.md" },
+          { title: "Glossary of Fire Sprinkler Terms", path: "70_Class_and_Study_Hub/Glossary_of_Fire_Sprinkler_Terms.md" }
+        ]
+      },
+      {
+        id: "templates",
+        code: "80–90",
+        title: "Visual Canvas & Templates",
+        desc: "Obsidian system architecture canvas and reusable field/study templates.",
+        notes: [
+          { title: "Hospital Fire Protection Master Map (.canvas)", path: "80_Visual_Canvases/Hospital_Fire_Protection_Master_Map.canvas" },
+          { title: "Template: Code Note", path: "90_Templates/Template_Code_Note.md" },
+          { title: "Template: Hospital Zone", path: "90_Templates/Template_Hospital_Zone.md" },
+          { title: "Template: System Component", path: "90_Templates/Template_System_Component.md" },
+          { title: "Template: Shutdown / Impairment Log", path: "90_Templates/Template_Shutdown_Impairment_Log.md" },
+          { title: "Template: Above-Ceiling Permit Check", path: "90_Templates/Template_Above_Ceiling_Permit_Check.md" },
+          { title: "Template: Study Lesson", path: "90_Templates/Template_Study_Lesson.md" }
+        ]
+      }
+    ];
+
+    // Render Vault Directory with Search + Domain Filter
+    let activeDomain = "all";
+    const vaultGrid = document.getElementById("vault-grid");
+    const vaultSearch = document.getElementById("vault-search");
+    const vaultMeta = document.getElementById("vault-match-meta");
+    const statCount = document.getElementById("stat-note-count");
+
+    const totalNotes = VAULT_DOMAINS.reduce((acc, d) => acc + d.notes.length, 0);
+    statCount.textContent = String(totalNotes);
+
+    function renderVault() {
+      const q = vaultSearch.value.trim().toLowerCase();
+      vaultGrid.innerHTML = "";
+      let shownNotes = 0;
+      let shownCards = 0;
+
+      VAULT_DOMAINS.forEach((domain) => {
+        if (activeDomain !== "all" && domain.id !== activeDomain) return;
+
+        const matchingNotes = domain.notes.filter((note) => {
+          if (!q) return true;
+          return (
+            note.title.toLowerCase().includes(q) ||
+            note.path.toLowerCase().includes(q) ||
+            domain.title.toLowerCase().includes(q) ||
+            domain.desc.toLowerCase().includes(q)
+          );
+        });
+
+        if (matchingNotes.length === 0) return;
+
+        shownCards++;
+        shownNotes += matchingNotes.length;
+
+        const card = document.createElement("article");
+        card.className = "domain-card";
+
+        const noteItems = matchingNotes
+          .map((n) => {
+            const ext = n.path.endsWith(".canvas") ? "CANVAS" : "MD";
+            return `<li><a href="${n.path}"><span>${n.title}</span><span class="ext">${ext}</span></a></li>`;
+          })
+          .join("");
+
+        card.innerHTML = `
+          <div class="domain-header">
+            <h3>${domain.title}</h3>
+            <span class="domain-tag">${domain.code} · ${matchingNotes.length}</span>
+          </div>
+          <p class="domain-desc">${domain.desc}</p>
+          <ul class="note-list">${noteItems}</ul>
+        `;
+        vaultGrid.appendChild(card);
+      });
+
+      if (shownCards === 0) {
+        vaultGrid.innerHTML = `<div class="empty-state">No vault notes match "<strong>${q.replace(/</g, "&lt;")}</strong>". Try searching for NFPA 13, ICRA, MRI, K-factor, or NICET.</div>`;
+      }
+
+      vaultMeta.textContent = `Showing ${shownNotes} of ${totalNotes} vault files across ${shownCards} domain${shownCards === 1 ? "" : "s"}`;
+    }
+
+    document.getElementById("domain-chips").addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      document.querySelectorAll("#domain-chips .chip").forEach((c) => c.classList.remove("active"));
+      btn.classList.add("active");
+      activeDomain = btn.dataset.domain;
+      renderVault();
+    });
+
+    vaultSearch.addEventListener("input", renderVault);
+    renderVault();
+
+    // K-Factor Calculator
+    const kMode = document.getElementById("k-mode");
+    const kFactor = document.getElementById("k-factor");
+    const kInput = document.getElementById("k-input");
+    const kInputLabel = document.getElementById("k-input-label");
+    const kArea = document.getElementById("k-area");
+    const kResult = document.getElementById("k-result");
+
+    function calcK() {
+      const mode = kMode.value;
+      const K = parseFloat(kFactor.value) || 5.6;
+      const val = Math.max(0, parseFloat(kInput.value) || 0);
+      const area = Math.max(1, parseFloat(kArea.value) || 150);
+
+      let Q, P;
+      if (mode === "q") {
+        kInputLabel.textContent = "Residual Pressure P (psi)";
+        P = val;
+        Q = K * Math.sqrt(P);
+      } else {
+        kInputLabel.textContent = "Required Flow Q (gpm)";
+        Q = val;
+        P = Math.pow(Q / K, 2);
+      }
+
+      const density = Q / area;
+      const pCheck = P >= 7
+        ? `<span class="status-ok">PASS (≥ 7.0 psi NFPA 13 minimum)</span>`
+        : `<span class="status-warn">BELOW 7.0 psi minimum operating pressure!</span>`;
+
+      kResult.innerHTML = `
+        <div class="big">${mode === "q" ? `${Q.toFixed(2)} gpm` : `${P.toFixed(2)} psi`}</div>
+        <div class="sub">Delivered Density: <strong>${density.toFixed(3)} gpm/ft²</strong> over ${area} ft²</div>
+        <div class="sub">Head Pressure (${P.toFixed(2)} psi): ${pCheck}</div>
+      `;
+    }
+
+    [kMode, kFactor, kInput, kArea].forEach((el) => el.addEventListener("input", calcK));
+    calcK();
+
+    // Hazen-Williams & Elevation Calculator
+    const hwFlow = document.getElementById("hw-flow");
+    const hwLen = document.getElementById("hw-len");
+    const hwId = document.getElementById("hw-id");
+    const hwC = document.getElementById("hw-c");
+    const hwElev = document.getElementById("hw-elev");
+    const hwResult = document.getElementById("hw-result");
+
+    function calcHW() {
+      const Q = Math.max(0, parseFloat(hwFlow.value) || 0);
+      const L = Math.max(0, parseFloat(hwLen.value) || 0);
+      const d = parseFloat(hwId.value) || 2.067;
+      const C = parseFloat(hwC.value) || 120;
+      const H = parseFloat(hwElev.value) || 0;
+
+      const pPerFt = Q > 0
+        ? (4.52 * Math.pow(Q, 1.85)) / (Math.pow(C, 1.85) * Math.pow(d, 4.87))
+        : 0;
+      const frictionLoss = pPerFt * L;
+      const elevLoss = 0.433 * H;
+      const totalLoss = frictionLoss + elevLoss;
+      const velocity = Q > 0 ? (0.4085 * Q) / (d * d) : 0;
+
+      hwResult.innerHTML = `
+        <div class="big">${totalLoss.toFixed(2)} psi total loss</div>
+        <div class="sub">Friction: <strong>${frictionLoss.toFixed(2)} psi</strong> (${pPerFt.toFixed(4)} psi/ft × ${L} ft)</div>
+        <div class="sub">Elevation: <strong>${elevLoss >= 0 ? "+" : ""}${elevLoss.toFixed(2)} psi</strong> (${H} ft × 0.433) · Velocity: <strong>${velocity.toFixed(2)} ft/s</strong></div>
+      `;
+    }
+
+    [hwFlow, hwLen, hwId, hwC, hwElev].forEach((el) => el.addEventListener("input", calcHW));
+    calcHW();
+
+    // Reference Tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+      });
+    });
+
+    // Interactive Pre-Work Checklist
+    document.querySelectorAll("#prework-checklist .check-item input").forEach((box) => {
+      box.addEventListener("change", () => {
+        box.closest(".check-item").classList.toggle("done", box.checked);
+      });
+    });
+  </script>
+</body>
+</html>
